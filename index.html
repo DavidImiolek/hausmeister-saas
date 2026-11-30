@@ -550,8 +550,8 @@ const MONTHS_DE = ['Januar','Februar','März','April','Mai','Juni','Juli','Augus
 // INIT
 // ============================================
 function init() {
-  const url = localStorage.getItem('sb_url') || 'https://hcefeifetaonhnxzdgak.supabase.co';
-  const key = localStorage.getItem('sb_key') || 'sb_publishable_YTmQmOUVfvxP1zPe7bagvw_79F85Qet';
+  const url = localStorage.getItem('sb_url') || 'YOUR_SUPABASE_URL';
+  const key = localStorage.getItem('sb_key') || 'YOUR_SUPABASE_KEY';
   localStorage.setItem('sb_url', url);
   localStorage.setItem('sb_key', key);
   connectSupabase(url, key);
@@ -839,8 +839,8 @@ function startRecognition() {
 // GPT PARSING VIA SUPABASE EDGE FUNCTION
 // ============================================
 async function callParseSpeech(text, type, tasks) {
-  const url = localStorage.getItem('sb_url') || 'https://hcefeifetaonhnxzdgak.supabase.co';
-  const key = localStorage.getItem('sb_key') || 'sb_publishable_YTmQmOUVfvxP1zPe7bagvw_79F85Qet';
+  const url = localStorage.getItem('sb_url') || 'YOUR_SUPABASE_URL';
+  const key = localStorage.getItem('sb_key') || 'YOUR_SUPABASE_KEY';
   const resp = await fetch(url + '/functions/v1/parse-speech', {
     method: 'POST',
     headers: {
@@ -1208,7 +1208,7 @@ function removePhoto(idx, el) {
 
 async function uploadPhotos(visitId) {
   if (!visitId || !db) return;
-  const SUPABASE_URL = 'https://hcefeifetaonhnxzdgak.supabase.co';
+  const SUPABASE_URL = 'YOUR_SUPABASE_URL';
   for (const file of pendingPhotos) {
     if (!file) continue;
     const ext = file.name.split('.').pop() || 'jpg';
@@ -2083,8 +2083,8 @@ async function initPush() {
         applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC)
       });
     }
-    const url = localStorage.getItem('sb_url') || 'https://hcefeifetaonhnxzdgak.supabase.co';
-    const key = localStorage.getItem('sb_key') || 'sb_publishable_YTmQmOUVfvxP1zPe7bagvw_79F85Qet';
+    const url = localStorage.getItem('sb_url') || 'YOUR_SUPABASE_URL';
+    const key = localStorage.getItem('sb_key') || 'YOUR_SUPABASE_KEY';
     const db = window.supabase.createClient(url, key);
     await db.from('push_subscriptions').upsert({ id: sub.endpoint, subscription: sub.toJSON() }, { onConflict: 'id' });
     document.getElementById('btn-push').textContent = '✅ Benachrichtigungen aktiv';
